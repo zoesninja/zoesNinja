@@ -6,6 +6,8 @@
 
 [build.environment]
   NODE_VERSION = "22"
+  # The Netlify site still has the Gatsby plugin attached; this turns it off.
+  NETLIFY_SKIP_GATSBY_BUILD_PLUGIN = "true"
 
 [[redirects]]
   from = "/zh/*"
