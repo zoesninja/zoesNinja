@@ -1,0 +1,12 @@
+---
+import Layout from "../layouts/Layout.astro"
+import { messages, type Lang } from "../lib/site"
+
+const { lang } = Astro.props as { lang: Lang }
+const t = messages[lang]
+---
+
+<Layout lang={lang} path={`/${lang}/404`} title="404: Not Found" description={t["seo-home-description"]} indexable={false}>
+  <h1>{t["404-title"]}</h1>
+  <p>{t["404-message"]}</p>
+</Layout>

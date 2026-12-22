@@ -1,0 +1,19 @@
+---
+// Google Analytics, on the live domain only: previews and local runs stay out of the stats.
+---
+
+<script is:inline>
+  if (location.hostname === "zoes.ninja") {
+    window.dataLayer = window.dataLayer || []
+    function gtag() {
+      dataLayer.push(arguments)
+    }
+    gtag("js", new Date())
+    gtag("config", "G-EN3SM85SWR")
+    gtag("config", "GTM-NMVRN52")
+    const s = document.createElement("script")
+    s.async = true
+    s.src = "https://www.googletagmanager.com/gtag/js?id=G-EN3SM85SWR"
+    document.head.append(s)
+  }
+</script>

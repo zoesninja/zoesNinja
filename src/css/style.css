@@ -1,6 +1,6 @@
 /* CSS Custom Properties Definitions */
 
-@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600&display=swap'); /* Chinese font */
+/* Noto Serif TC (Chinese font) is loaded with a <link> in src/layouts/Layout.astro */
 
 @font-face {
   font-family: "Alegreya";
@@ -547,4 +547,23 @@ a {
   .flag {
     display: flex;
   }
+}
+
+/* Illustrations inside chapters */
+
+.chapter-image {
+  display: block;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.chapter-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+img.author-illustration {
+  height: auto;
+  max-width: none;
 }

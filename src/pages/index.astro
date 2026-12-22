@@ -1,0 +1,24 @@
+---
+// The bare domain shows the English homepage (canonical: /en) and forwards
+// readers whose browser prefers Chinese to /zh.
+import Home from "../components/Home.astro"
+---
+
+<Home lang="en">
+  <script is:inline slot="head">
+    ;(function () {
+      var saved
+      try {
+        saved = localStorage.getItem("gatsby-intl-language")
+      } catch (e) {}
+      var preferred = (navigator.languages || [navigator.language])
+        .map(function (l) {
+          return String(l).slice(0, 2).toLowerCase()
+        })
+        .find(function (l) {
+          return l === "en" || l === "zh"
+        })
+      if ((saved || preferred) === "zh") location.replace("/zh" + location.search)
+    })()
+  </script>
+</Home>

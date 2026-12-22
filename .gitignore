@@ -59,7 +59,11 @@ typings/
 # IDEA files
 .idea/
 
-# gatsby files
+# build output
+dist/
+.astro/
+
+# old Gatsby output
 .cache/
 public 
 

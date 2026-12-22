@@ -1,0 +1,19 @@
+---
+import { Image } from "astro:assets"
+import zoe from "../../static/zoe-new.webp"
+import Layout from "../layouts/Layout.astro"
+import { book, messages, type Lang } from "../lib/site"
+
+const { lang } = Astro.props as { lang: Lang }
+const t = messages[lang]
+---
+
+<Layout lang={lang} path={`/${lang}`} title={t["seo-home-title"]} description={t["seo-home-description"]} jsonLd={book(lang)}>
+  <slot name="head" slot="head" />
+  <h1>{t["homepage-title"]}</h1>
+  <div set:html={t["homepage-p1"]} />
+  <Image class="author-illustration" src={zoe} alt="Illustration of Zoe" quality={90} loading="eager" fetchpriority="high" sizes="(min-width: 768px) 1000px, 130vw" />
+  <div set:html={t["homepage-p2"]} />
+  <div set:html={t["homepage-p3"]} />
+  <a class="button button-accent start" href={`/${lang}/chapters/01-the-first-encounter`}>{t["button-start"]}</a>
+</Layout>

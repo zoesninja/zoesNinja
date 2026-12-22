@@ -1,0 +1,9 @@
+---
+import Home from "../../components/Home.astro"
+import { langPaths } from "../../lib/site"
+
+export const getStaticPaths = langPaths
+const { lang } = Astro.params
+---
+
+<Home lang={lang} />

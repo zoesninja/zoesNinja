@@ -1,0 +1,23 @@
+---
+import Layout from "../../layouts/Layout.astro"
+import { book, getChapters, langPaths, messages } from "../../lib/site"
+
+export const getStaticPaths = langPaths
+const { lang } = Astro.params
+const t = messages[lang]
+const chapters = await getChapters(lang)
+---
+
+<Layout lang={lang} path={`/${lang}/chapters`} title={t["seo-chapters-title"]} description={t["seo-chapters-description"]} jsonLd={book(lang)}>
+  <h1>{t["chapters-title"]}</h1>
+  <ol class="chapters-list">
+    {
+      chapters.map(({ data }) => (
+        <li class="post-list-item">
+          <h2><a href={data.slug}>{data.title}</a></h2>
+          <p class="secondary">{data.category}</p>
+        </li>
+      ))
+    }
+  </ol>
+</Layout>

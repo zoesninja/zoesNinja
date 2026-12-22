@@ -1,0 +1,12 @@
+{
+  "name": "Zoe's Ninja Cancer Journey",
+  "short_name": "Zoe's Ninja",
+  "start_url": "/",
+  "background_color": "#ffffff",
+  "theme_color": "#D1E3E6",
+  "display": "minimal-ui",
+  "icons": [
+    { "src": "/icons/icon-192x192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512x512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

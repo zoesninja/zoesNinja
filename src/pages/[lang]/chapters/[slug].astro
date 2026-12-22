@@ -1,0 +1,44 @@
+---
+import { render } from "astro:content"
+import Layout from "../../../layouts/Layout.astro"
+import { LANGS, absolute, book, getChapters, htmlLang, messages } from "../../../lib/site"
+
+export async function getStaticPaths() {
+  const all = await Promise.all(LANGS.map(getChapters))
+  return all.flat().map(chapter => ({
+    params: { lang: chapter.data.lang, slug: chapter.data.slug.split("/").pop() },
+    props: { chapter },
+  }))
+}
+
+const { chapter } = Astro.props
+const { lang, title, category, slug, excerpt, nextSlug, nextTitle } = chapter.data
+const { Content } = await render(chapter)
+const jsonLd = {
+  "@type": "Chapter",
+  name: title,
+  position: Number(title.slice(0, 2)),
+  url: absolute(slug),
+  description: excerpt,
+  inLanguage: htmlLang[lang],
+  author: { "@type": "Person", name: "Zoe" },
+  isPartOf: book(lang),
+}
+---
+
+<Layout lang={lang} path={slug} title={title} description={excerpt} jsonLd={jsonLd}>
+  <article class="blog-post">
+    <p class="secondary category">{category}</p>
+    <header>
+      <h1>{title}</h1>
+    </header>
+    <section><Content /></section>
+  </article>
+  {
+    nextSlug && (
+      <nav class="blog-post-nav">
+        <p>{messages[lang]["next-chapter"]}: <a href={nextSlug} rel="next">{nextTitle}</a></p>
+      </nav>
+    )
+  }
+</Layout>

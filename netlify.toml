@@ -1,0 +1,10 @@
+# Only used while the site is on Netlify. Cloudflare Pages finds the nearest
+# 404.html by itself and reads static/_redirects and static/_headers.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[[redirects]]
+  from = "/zh/*"
+  to = "/zh/404.html"
+  status = 404
