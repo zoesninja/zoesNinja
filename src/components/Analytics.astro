@@ -1,19 +1,18 @@
 ---
-// Google Analytics, on the live domain only: previews and local runs stay out of the stats.
+// The tag itself stays in the static HTML of every page, because Search Console
+// may use it to verify ownership. Visits are only recorded on the live domain,
+// so previews and local runs stay out of the stats.
 ---
 
+<script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-EN3SM85SWR"></script>
 <script is:inline>
+  window.dataLayer = window.dataLayer || []
+  function gtag() {
+    dataLayer.push(arguments)
+  }
   if (location.hostname === "zoes.ninja") {
-    window.dataLayer = window.dataLayer || []
-    function gtag() {
-      dataLayer.push(arguments)
-    }
     gtag("js", new Date())
     gtag("config", "G-EN3SM85SWR")
     gtag("config", "GTM-NMVRN52")
-    const s = document.createElement("script")
-    s.async = true
-    s.src = "https://www.googletagmanager.com/gtag/js?id=G-EN3SM85SWR"
-    document.head.append(s)
   }
 </script>
